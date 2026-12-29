@@ -1,0 +1,33 @@
+name: Update Leaderboard
+
+on:
+  schedule:
+    - cron: '0 * * * *' # يعمل تلقائياً كل ساعة عند الدقيقة 0
+  workflow_dispatch:     # يتيح لك تشغيله يدوياً متى شئت
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run leaderboard script
+        env:
+          CR_API_TOKEN: ${{ secrets.CR_API_TOKEN }}
+        run: python update_leaderboard.py
+
+      - name: Commit and push updated JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add leaderboard.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update leaderboard.json" && git push)
