@@ -6,7 +6,9 @@ import urllib.request
 API_TOKEN = os.environ["CR_API_TOKEN"]
 
 # استخدام بروكسي RoyaleAPI لتفادي مشكلة تغيّر الـ IP
-URL = URL = "https://proxy.royaleapi.dev/v1/locations/global/pathoflegend/current/rankings/players?limit=100"
+# مسار طريق الأساطير (Path of Legend) للموسم الحالي
+URL = "https://proxy.royaleapi.dev/v1/locations/global/pathoflegend/current/rankings/players?limit=100"
+
 req = urllib.request.Request(
     URL,
     headers={
